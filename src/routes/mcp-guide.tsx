@@ -88,7 +88,7 @@ function McpGuidePage() {
     if (typeof window !== 'undefined' && window.location?.origin) {
       return `${window.location.origin.replace(/\/+$/, '')}/mcp`
     }
-    return 'https://ai-pose-gallery.anhao.app/mcp'
+    return 'https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp'
   }, [])
 
   const [activeTab, setActiveTab] = useState<ClientTab>('codex')
@@ -184,7 +184,7 @@ function McpGuidePage() {
     setPingResult(null)
     const start = performance.now()
     try {
-      const initRes = await fetch('/mcp', {
+      const initRes = await fetch(endpointUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -205,7 +205,7 @@ function McpGuidePage() {
       const initJson = (await initRes.json()) as { result?: { protocolVersion?: string }; error?: { message?: string } }
       if (initJson.error) throw new Error(initJson.error.message || 'MCP initialize error')
 
-      const listRes = await fetch('/mcp', {
+      const listRes = await fetch(endpointUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} }),

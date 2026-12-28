@@ -15,7 +15,7 @@
 </details>
 
 **在线演示：** <https://ai-pose-gallery.anhao.app/>
-**Remote MCP 端点（零安装直连）：** `https://ai-pose-gallery.anhao.app/mcp`（详见下方 [Remote MCP 接入指南](#remote-mcp-接入零安装连接图库数据) 或网页端 `/mcp-guide`）
+**Remote MCP 端点（零安装直连）：** `https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp`（详见下方 [Remote MCP 接入指南](#remote-mcp-接入零安装连接图库数据) 或网页端 `/mcp-guide`）
 **原始站点：**
 - 姿势库（白模）：<https://ai-pose-gallery.pages.dev/>
 - 姿势深度图库（Depth）：<https://ai-pose-depth-gallery.pages.dev/>
@@ -118,7 +118,8 @@
 
 本站提供公开、只读、免 API Key 的 **Remote MCP（Model Context Protocol · Streamable HTTP）** 服务，让外部 AI 客户端和 Agent 直接检索全站 **7,162+ 条角色卡 / 姿势 / 服装 / 人像** 参考数据与高清图片链接，并自动组装多图生图 Prompt。
 
-- **线上端点**：`https://ai-pose-gallery.anhao.app/mcp`（同时兼容 `/api/mcp`）
+- **线上端点**：`https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp`。浏览器直接打开该地址可查看 JSON 服务信息，[接入指南](https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp-guide) 提供配置和在线测试。
+- **Workers 兼容地址**：`https://ai-pose-gallery-zh.laurantshi.workers.dev/api/mcp`。
 - **本地开发端点**：`http://localhost:5173/mcp`（运行 `pnpm dev` 自动挂载）
 - **传输协议**：无状态 Streamable HTTP（兼容 MCP `2025-11-25` / `2025-06-18` / `2025-03-26` / `2024-11-05`），支持 CORS
 - **默认安全策略**：默认开启 **SFW 安全模式**（隐藏 18+ 姿势与服装），支持中 / 英双语检索，所有工具均为只读（`readOnlyHint: true`）
@@ -128,20 +129,20 @@
 #### 1) Codex（OpenAI Codex CLI / App / IDE）
 
 ```bash
-codex mcp add ai-pose-gallery --url https://ai-pose-gallery.anhao.app/mcp
+codex mcp add ai-pose-gallery --url https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp
 ```
 
 或手动写入 `~/.codex/config.toml`：
 
 ```toml
 [mcp_servers.ai-pose-gallery]
-url = "https://ai-pose-gallery.anhao.app/mcp"
+url = "https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp"
 ```
 
 #### 2) Claude Code
 
 ```bash
-claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.app/mcp
+claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp
 ```
 
 #### 3) Antigravity
@@ -152,7 +153,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp"
     }
   }
 }
@@ -167,7 +168,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
   "mcpServers": {
     "ai-pose-gallery": {
       "type": "streamableHttp",
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp"
     }
   }
 }
@@ -181,22 +182,22 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp"
     }
   }
 }
 ```
 
-> Claude Desktop 可直接在 **Settings → Connectors → Add custom connector** 粘贴 `https://ai-pose-gallery.anhao.app/mcp`（无需 OAuth 或 API Key）。
+> Claude Desktop 可直接在 **Settings → Connectors → Add custom connector** 粘贴 `https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp`（无需 OAuth 或 API Key）。
 
 #### `curl` 快速自检
 
 ```bash
 # 1. 查看服务元信息与工具清单
-curl -s https://ai-pose-gallery.anhao.app/mcp
+curl -s https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp
 
 # 2. 调用工具：检索国风旗袍角色卡
-curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
+curl -s -X POST https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -294,7 +295,7 @@ git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git
 │   └── types/              # 三库数据结构与 5 大 AI 协议类型定义 (gallery.ts)
 ├── functions/
 │   ├── api/proxy.ts        # Cloudflare Pages Functions / Workers 同源 CORS 代理 (/api/proxy)
-│   ├── api/mcp.ts          # Cloudflare Pages Functions / Workers MCP 入口 (/mcp & /api/mcp)
+│   ├── api/mcp.ts          # Pages Functions / Workers MCP 入口 /api/mcp
 │   └── mcp/                # Remote MCP 核心检索引擎、提示词引擎与 Streamable HTTP 协议服务
 ├── worker.ts               # Cloudflare Workers 入口（静态资源 ASSETS + /mcp + /api/proxy 路由）
 ├── wrangler.jsonc          # Cloudflare Workers 配置文件
@@ -375,7 +376,10 @@ npx wrangler versions upload
 npx wrangler deploy
 ```
 
-若使用 Cloudflare Dashboard 连接 GitHub 自动构建 Workers：
+本仓库通过 Cloudflare Workers Builds 连接 `bingkina/ai-pose-gallery-zh` 的 `main` 分支。推送或同步上游产生新提交后，Cloudflare 会构建并部署到 [Workers 图库](https://ai-pose-gallery-zh.laurantshi.workers.dev/)。其他分支未启用预览构建。
+
+构建脚本会把原图、缩略图和图库数据复制到 `dist/`。单独运行 `pnpm run build` 只生成前端文件。
+
 - **Build command**：`bash scripts/build.sh`
 - **Deploy command**：`npx wrangler deploy`
 

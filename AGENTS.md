@@ -1,15 +1,15 @@
 # AI 角色四合一参考库
 
-项目已部署到 Cloudflare Pages。[打开线上图库](https://ai-pose-gallery-zh-agv.pages.dev/)
+[Workers 图库](https://ai-pose-gallery-zh.laurantshi.workers.dev/)
 
 ## Codex 接入 MCP
 
-本项目的 Pages 部署使用 `https://ai-pose-gallery-zh-agv.pages.dev/api/mcp`。服务采用 Streamable HTTP，公开只读，免 API Key。该域名的 `/mcp` 路径实测对初始化请求返回 HTTP 405。
+Workers 使用 `https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp`，同时兼容 `/api/mcp`。服务采用 Streamable HTTP，公开只读，免 API Key。
 
 先运行 `codex mcp get ai-pose-gallery` 检查配置。首次接入时执行以下命令，然后新开一个 Codex 对话。
 
 ```bash
-codex mcp add ai-pose-gallery --url https://ai-pose-gallery-zh-agv.pages.dev/api/mcp
+codex mcp add ai-pose-gallery --url https://ai-pose-gallery-zh.laurantshi.workers.dev/mcp
 ```
 
 ## 在对话中使用图库
